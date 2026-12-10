@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+dist/
+data/sdg7_comparison_analytics_v0.1.json

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore global electricity access, progress toward SDG 7, and urban–rural differences using UN SDG observations from 2015–2024.">
+<title>SDG Insight Explorer v0.6.4</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <div class="eyebrow">SDG INSIGHT EXPLORER · PROTOTYPE v0.6.4</div>
+    <h1>Beyond the dashboard.</h1>
+    <p class="lede">Explore electricity access as <strong>state</strong>, <strong>progress</strong>, <strong>progress toward 2030</strong>, and whether <strong>access is shared</strong>.</p>
+  </div>
+  <div class="sdg-badge"><span>7</span><small>Affordable &<br>Clean Energy</small></div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="section-title">
+    <div><span class="step">01</span><h2>Global overview</h2></div>
+    <p>92% sounds close. The trajectory tells a different story.</p>
+  </div>
+  <div class="cards" id="globalCards"></div>
+  <p class="measure-note"><strong>pp/yr = percentage points per year.</strong> For example, moving from 80% to 81% in one year is an increase of 1 percentage point per year.</p>
+  <div class="panel chart-panel">
+    <div class="panel-head">
+      <div><h3>Global electricity access</h3><p>Observed values are source-backed. Future paths are analytical diagnostics.</p></div>
+      <div class="legend"><span class="dot actual"></span>Observed <span class="line required"></span>Required to 100% <span class="line diagnostic"></span>Recent pace continued</div>
+    </div>
+    <svg id="globalChart" viewBox="0 0 1100 390" role="img" aria-label="Global electricity access trajectory"></svg>
+  </div>
+  <div id="globalInsight" class="insight"></div>
+</section>
+
+<section class="section" id="state-progress"><div class="section-head"><div class="section-title-main"><span class="section-num">02</span><h2>State vs. progress</h2><span class="info-tip"><button class="info-tip-button" type="button" aria-label="About State vs. progress" aria-describedby="stateProgressTitleTip">i</button><span class="info-tip-popup" id="stateProgressTitleTip" role="tooltip">Explore different trajectories without turning them into a ranking.</span></span></div></div><p class="measure-note"><strong>Measurement:</strong> Change is shown in percentage points (pp). For example, moving from 80% to 85% is an increase of 5 percentage points.</p><div class="svp-layout"><div class="card svp-chart-card"><h3>Where things are now, and how much they changed</h3><p class="eyebrow">Each point is one source-backed geography / area with both 2015 and 2024 observations.</p><div class="svp-tools">
+  <span><strong>Tip:</strong> Hover to identify a point. Click to explore it. Choose “Compare another” to select a second point. Drag across the chart to zoom.</span>
+  <button id="svpResetZoom" class="ghost-btn" type="button" disabled>Reset zoom</button>
+</div>
+<div class="svp-chart-wrap">
+  <canvas id="svpChart" width="760" height="430" aria-label="State versus progress scatter plot"></canvas>
+  <div id="svpTooltip" class="svp-tooltip" role="status" aria-live="polite" hidden></div>
+</div><div class="svp-axis-note"><span>← less observed change</span><strong>Change since 2015</strong><span>more observed change →</span></div></div><div class="card svp-detail"><div class="comparison-product-label">Discovery insight</div><h3 id="svpTitle">Select a point to explore</h3><p id="svpMeaning" class="svp-meaning">This view is designed for curiosity, not competition. Select a geography / area to understand its current state and observed progress together.</p><div id="svpEvidence" class="svp-evidence"></div><div class="comparison-caution"><span class="caution-mark">*</span><p><strong>Descriptive, not a ranking or causal explanation.</strong> Position on this chart describes observed state and change. It does not score performance or explain why change occurred.</p></div><div id="svpSelectionSummary" class="svp-selection-summary" hidden></div>
+<div class="svp-actions">
+  <button id="svpCompareAnother" class="ghost-btn" type="button" disabled>+ Compare another</button>
+  <button id="svpOpenGeo" class="ghost-btn" type="button" disabled>Explore this area →</button>
+  <button id="svpClearSelection" class="ghost-btn" type="button" disabled>Clear selection</button>
+</div></div></div><div class="svp-principle"><strong>Why no ranking?</strong> The goal is to understand different paths toward a shared sustainability target, not to create winners and losers.</div></section>
+
+
+<section class="section" id="progress-2030">
+  <div class="section-title">
+    <div class="section-title-main"><span class="step">03</span><h2>Progress toward 2030</h2><span class="info-tip"><button class="info-tip-button" type="button" aria-label="About Progress toward 2030" aria-describedby="p2030TitleTip">i</button><span class="info-tip-popup" id="p2030TitleTip" role="tooltip">Explore what recent progress could mean for reaching universal electricity access by 2030.</span></span></div>
+  </div>
+  <div class="p2030-intro">
+    <h3>Are recent trajectories enough?</h3>
+    <p>These groups describe different situations on the path to 2030. They are not grades or rankings. Choose one to explore the stories inside it.</p><p class="measure-note"><strong>Measurement:</strong> Gaps use percentage points (pp). Pace uses percentage points per year (pp/yr).</p>
+  </div>
+  <div class="p2030-status-grid">
+    <button class="p2030-status-card" data-status="BENCHMARK_REACHED" type="button">
+      <span class="p2030-count" id="p2030CountReached">—</span><strong>Benchmark reached</strong>
+      <span>Electricity access reached 100% in 2024.</span>
+    </button>
+    <button class="p2030-status-card" data-status="ON_PACE_FOR_2030" type="button">
+      <span class="p2030-count" id="p2030CountOnPace">—</span><strong>On pace for 2030</strong>
+      <span>Recent progress is fast enough to close the remaining gap by 2030.</span>
+    </button>
+    <button class="p2030-status-card" data-status="MORE_PROGRESS_NEEDED" type="button">
+      <span class="p2030-count" id="p2030CountMore">—</span><strong>More progress needed for 2030</strong>
+      <span>Recent progress would need to accelerate to close the remaining gap by 2030.</span>
+    </button>
+  </div>
+  <div class="p2030-workspace">
+    <div class="panel">
+      <div class="panel-head"><div><h3 id="p2030GroupTitle">More progress needed for 2030</h3><p id="p2030GroupMeaning">Choose an area to explore one story within this analytical situation.</p></div></div>
+      <label class="p2030-label" for="p2030Select">Explore geography / area</label>
+      <select id="p2030Select"></select>
+      <p class="p2030-nav-note">Areas are shown alphabetically for navigation. Their order is not a ranking.</p>
+      <div id="p2030Unavailable" class="p2030-unavailable"></div>
+    </div>
+    <div class="panel p2030-detail">
+      <div class="comparison-product-label">2030 discovery insight</div>
+      <h3 id="p2030Name">Global</h3>
+      <p id="p2030Meaning"></p>
+      <div id="p2030Evidence" class="svp-evidence"></div>
+      <div class="comparison-caution"><span class="caution-mark">*</span><p><strong>Descriptive, not a forecast, ranking, or causal explanation.</strong> This assessment compares recent observed progress with the pace needed to close the remaining gap by 2030. It does not predict what will happen or explain why progress differs.</p></div>
+      <button id="p2030Explore" class="ghost-btn" type="button">Explore this story →</button>
+    </div>
+  </div>
+  <div class="svp-principle"><strong>Shared goal:</strong> These categories help us understand different paths toward universal electricity access. They are not a scorecard and do not create winners and losers.</div>
+</section>
+
+<section class="section" id="equity-access">
+  <div class="section-title">
+    <div class="section-title-main"><span class="step">04</span><h2>Is access shared?</h2><span class="info-tip"><button class="info-tip-button" type="button" aria-label="About Is access shared?" aria-describedby="equityTitleTip">i</button><span class="info-tip-popup" id="equityTitleTip" role="tooltip">Look beneath the overall figure to see how electricity access differs between urban and rural communities.</span></span></div>
+  </div>
+  <div class="equity-intro">
+    <h3>Does the overall number tell the whole story?</h3>
+    <p>Overall access can improve while urban and rural communities still experience very different levels of access. Choose an area to see those measurements together.</p>
+    <p class="measure-note"><strong>Measurement:</strong> The urban-rural difference is urban electricity access minus rural electricity access, in percentage points (pp).</p>
+  </div>
+  <div class="equity-workspace">
+    <div class="panel equity-controls">
+      <label class="p2030-label" for="equitySelect">Explore geography / area</label>
+      <select id="equitySelect"></select>
+      <p class="p2030-nav-note">Areas are shown alphabetically for navigation. Their order is not a ranking.</p>
+      <div class="equity-comparison-key" aria-hidden="true"><span><i class="year-dot y2015"></i>2015</span><span><i class="year-dot y2024"></i>2024</span></div>
+      <div class="equity-bars" aria-label="2015 and 2024 overall, urban, and rural electricity access">
+        <div class="equity-bar-group">
+          <span class="equity-category">Overall</span>
+          <div class="equity-pair"><div class="equity-year-label">2015</div><div class="equity-track"><i id="equityAllBar2015" class="y2015"></i></div><strong id="equityAllValue2015">—</strong></div>
+          <div class="equity-pair"><div class="equity-year-label">2024</div><div class="equity-track"><i id="equityAllBar2024" class="y2024"></i></div><strong id="equityAllValue2024">—</strong></div>
+        </div>
+        <div class="equity-bar-group">
+          <span class="equity-category">Urban</span>
+          <div class="equity-pair"><div class="equity-year-label">2015</div><div class="equity-track"><i id="equityUrbanBar2015" class="y2015"></i></div><strong id="equityUrbanValue2015">—</strong></div>
+          <div class="equity-pair"><div class="equity-year-label">2024</div><div class="equity-track"><i id="equityUrbanBar2024" class="y2024"></i></div><strong id="equityUrbanValue2024">—</strong></div>
+        </div>
+        <div class="equity-bar-group">
+          <span class="equity-category">Rural</span>
+          <div class="equity-pair"><div class="equity-year-label">2015</div><div class="equity-track"><i id="equityRuralBar2015" class="y2015"></i></div><strong id="equityRuralValue2015">—</strong></div>
+          <div class="equity-pair"><div class="equity-year-label">2024</div><div class="equity-track"><i id="equityRuralBar2024" class="y2024"></i></div><strong id="equityRuralValue2024">—</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel equity-detail">
+      <div class="comparison-product-label">Equity insight</div>
+      <h3 id="equityName">Global</h3>
+      <p id="equityMeaning" class="svp-meaning"></p>
+      <div id="equityEvidence" class="svp-evidence"></div>
+      <div class="comparison-caution"><span class="caution-mark">*</span><p><strong>Descriptive, not causal.</strong> A narrower urban-rural difference does not automatically mean rural access improved. The underlying urban and rural measurements are shown so the change can be interpreted in context.</p></div>
+    </div>
+  </div>
+  <div class="svp-principle"><strong>Why look underneath the overall figure?</strong> An overall percentage can summarize access, but it can also hide meaningful differences between communities.</div>
+</section>
+
+<section>
+  <div class="section-title">
+    <div class="section-title-main"><span class="step">05</span><h2>Explore the story</h2><span class="info-tip"><button class="info-tip-button" type="button" aria-label="About Explore the story" aria-describedby="exploreStoryTitleTip">i</button><span class="info-tip-popup" id="exploreStoryTitleTip" role="tooltip">Follow one area's story over time, or compare two stories side by side.</span></span></div>
+  </div>
+  <div class="toolbar compare-toolbar">
+    <div class="select-group">
+      <label for="geoSelect">Explore geography / area</label>
+      <select id="geoSelect"></select>
+    </div>
+    <button id="compareToggle" class="compare-button" type="button">+ Compare</button>
+    <div id="compareControls" class="select-group compare-controls" hidden>
+      <label for="compareSelect">Compare with</label>
+      <select id="compareSelect"></select>
+    </div>
+    <button id="clearCompare" class="clear-button" type="button" hidden>Clear comparison</button>
+  </div>
+  <div class="cards" id="geoCards"></div>
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-head"><div><h3 id="geoChartTitle">Annual history</h3><p>2015–2024 source-backed observations</p></div></div>
+      <div id="geoLegend" class="geo-legend"></div>
+      <svg id="geoChart" viewBox="0 0 760 380"></svg>
+    </div>
+    <div class="panel assessment">
+      <div class="panel-head"><div><h3>2030 assessment</h3><p>Calculated from the validated analysis</p></div></div>
+      <div id="assessment"></div>
+      <div id="comparisonAssessment"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <div class="section-title-main"><span class="step">06</span><h2>How was this determined?</h2><span class="info-tip"><button class="info-tip-button" type="button" aria-label="About How was this determined?" aria-describedby="methodTitleTip">i</button><span class="info-tip-popup" id="methodTitleTip" role="tooltip">Keep source facts, derived measures, interpretation, and presentation visibly separate.</span></span></div>
+  </div>
+  <div class="method-grid">
+    <div class="method"><b>1 · Source facts</b><span>UN SDG API observations preserved by year, area, and location type.</span></div>
+    <div class="arrow">→</div>
+    <div class="method"><b>2 · Validated data</b><span>Measurements are checked, organized consistently, and kept connected to their source.</span></div>
+    <div class="arrow">→</div>
+    <div class="method"><b>3 · Analysis</b><span>Versioned rules apply the same calculations every time for change, pace, the 2030 gap, urban-rural differences, and diagnostics.</span></div>
+    <div class="arrow">→</div>
+    <div class="method"><b>4 · Explorer</b><span>This interface displays the validated results. It does not create or recalculate them.</span></div>
+  </div>
+  <details>
+    <summary>Methodology and limitations</summary><p class="measure-definition"><strong>Percentage points (pp):</strong> the difference between two percentage values. Moving from 80% to 85% is an increase of 5 percentage points. <strong>pp/yr</strong> means percentage points per year.</p>
+    <div id="methodology" class="details-body"></div>
+  </details>
+</section>
+</main>
+
+<footer>SDG Insight Explorer v0.6.4 · SDG 7 proof of concept · Indicator 7.1.1 · Series EG_ACS_ELEC</footer>
+<script src="app.js"></script>
+</body>
+</html
